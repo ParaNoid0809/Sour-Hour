@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Pickleball Tournament Registration</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Decorative background elements -->
+  <div class="bg-glow bg-glow-left"></div>
+  <div class="bg-glow bg-glow-right"></div>
+  <div class="grid-overlay"></div>
+
+  <!-- Navigation Header -->
+  <header class="main-header">
+    <div class="header-container">
+      <div class="logo">
+        <span class="logo-dot"></span>
+        <span class="logo-text">NEON <span class="highlight">PICKLEBALL</span></span>
+      </div>
+      <nav class="nav-links">
+        <a href="#rules">FAQ</a>
+        <a href="#slots">Slots</a>
+        <a href="#registration" class="btn-register-nav active">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="content-container" id="registration">
+    
+    <!-- Hero Header -->
+    <section class="hero-section">
+      <div class="hero-actions" style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 1.5rem; flex-wrap: wrap;">
+        <a href="https://maps.app.goo.gl/mgDARucu4xUpKCEv8" target="_blank" class="location-badge" style="margin-bottom: 0; display: flex; align-items: center; gap: 0.35rem;">
+          <img src="location_icon.png" alt="Location Map Pin" style="height: 18px; width: auto; vertical-align: middle;"> BHUBNESWAR-PICKLEPARK
+        </a>
+        <button type="button" class="location-badge" id="btn-show-attire-rules" style="margin-bottom: 0; background: rgba(0, 255, 255, 0.05); border: 1px solid rgba(0, 255, 255, 0.2); color: var(--color-accent); cursor: pointer;">
+          <span class="badge-dot" style="background-color: var(--color-accent); box-shadow: 0 0 10px var(--color-accent);"></span> 🏓 ATTIRE & RULES
+        </button>
+      </div>
+      <h1 class="main-title">
+        <span class="highlight">SOUR</span> HOUR
+        <span class="sub-title">NEON <span class="highlight">PICKLEBALL</span></span>
+      </h1>
+      <p class="realtime-notice">
+        <span class="pulse-dot"></span> Real-time slot booking • Limited seats available
+      </p>
+    </section>
+
+    <!-- Registration Form Wrapper -->
+    <form id="registration-form" class="registration-form" novalidate>
+      
+            <!-- Section: Player Info -->
+      <fieldset class="form-section">
+        <legend class="section-title">COURT BOOKING DETAILS</legend>
+        
+        <div class="fields-grid">
+          <!-- Registration Type Selection -->
+          <div class="reg-type-container">
+            <span class="reg-type-label">REGISTRATION TYPE</span>
+            <div class="toggle-pill-wrapper">
+              <button type="button" class="toggle-pill-btn" id="btn-reg-solo" data-type="solo">
+                <span>Individual Registration</span>
+              </button>
+              <button type="button" class="toggle-pill-btn active" id="btn-reg-group" data-type="group">
+                <span>Team Registration</span>
+              </button>
+            </div>
+            <span class="helper-text highlight-text" style="margin-top: 0.25rem;">
+              💡 Save 23% per person by booking a full court (Team Registration)!
+            </span>
+          </div>
+
+          <!-- Solo Player Count Selection (hidden by default) -->
+          <div class="input-group full-width" id="solo-count-container" style="display: none; margin-bottom: 1rem;">
+            <label for="soloPlayerCount">NUMBER OF PLAYERS *</label>
+            <div class="custom-select-wrapper">
+              <div class="custom-select-trigger">
+                <span>1 Player</span>
+                <span class="custom-select-arrow">
+                  <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" width="20" fill="currentColor"><path d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"/></svg>
+                </span>
+              </div>
+              <div class="custom-select-options">
+                <div class="custom-option selected" data-value="1">1 Player</div>
+                <div class="custom-option" data-value="2">2 Players</div>
+                <div class="custom-option" data-value="3">3 Players</div>
+              </div>
+              <select id="soloPlayerCount" name="soloPlayerCount" style="display: none;">
+                <option value="1" selected>1 Player</option>
+                <option value="2">2 Players</option>
+                <option value="3">3 Players</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Player details -->
+          <div class="input-group full-width">
+            <h4 class="player-header" id="captain-header-text">Player 1 Details</h4>
+          </div>
+
+          <div class="input-group">
+            <label for="fullName">FULL NAME *</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+            <span class="error-msg" id="fullName-error">Please enter your name</span>
+          </div>
+
+          <div class="input-group">
+            <label for="emailAddress">EMAIL ADDRESS *</label>
+            <input type="email" id="emailAddress" name="emailAddress" placeholder="you@example.com" required>
+            <span class="error-msg" id="emailAddress-error">Please enter a valid email</span>
+          </div>
+
+          <div class="input-group">
+            <label for="phoneNumber">PHONE NUMBER *</label>
+            <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="+91 98765 43210" required>
+            <span class="error-msg" id="phoneNumber-error">Please enter a valid phone number</span>
+          </div>
+
+          <div class="input-group" style="opacity: 0; pointer-events: none; height: 0; overflow: hidden; margin: 0; padding: 0;">
+            <!-- Dummy field to maintain layout or prevent breaking script references, but let's hide it -->
+            <input type="hidden" id="utrCode" name="utrCode" value="">
+          </div>
+
+          <!-- Dynamic Group Fields (Player 2, 3, 4) - Now static optional fields -->
+          <div class="group-fields-container expanded" id="group-fields" style="visibility: visible; max-height: none; opacity: 1;">
+            
+            <!-- Player 2 -->
+            <div class="player-section" id="player-2-section">
+              <h4 class="player-header" id="player-2-header">Player 2 Details</h4>
+              <div class="fields-subgrid">
+                <div class="input-group full-width">
+                  <label for="player2Name">FULL NAME</label>
+                  <input type="text" id="player2Name" name="player2Name" placeholder="Enter player 2 name">
+                  <span class="error-msg" id="player2Name-error">Please enter name of Player 2</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Player 3 -->
+            <div class="player-section" id="player-3-section">
+              <h4 class="player-header" id="player-3-header">Player 3 Details</h4>
+              <div class="fields-subgrid">
+                <div class="input-group full-width">
+                  <label for="player3Name">FULL NAME</label>
+                  <input type="text" id="player3Name" name="player3Name" placeholder="Enter player 3 name">
+                  <span class="error-msg" id="player3Name-error">Please enter name of Player 3</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Player 4 -->
+            <div class="player-section" id="player-4-section">
+              <h4 class="player-header" id="player-4-header">Player 4 Details</h4>
+              <div class="fields-subgrid">
+                <div class="input-group full-width">
+                  <label for="player4Name">FULL NAME</label>
+                  <input type="text" id="player4Name" name="player4Name" placeholder="Enter player 4 name">
+                  <span class="error-msg" id="player4Name-error">Please enter name of Player 4</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Section: Payment -->
+      <fieldset class="form-section">
+        <legend class="section-title">PAYMENT CONFIRMATION</legend>
+        
+        <div class="payment-card-layout">
+          <!-- Left side: QR details -->
+          <div class="payment-qr-wrapper">
+            <div class="qr-container">
+              <img src="qr_code.png" alt="Tournament UPI QR Code" class="qr-image">
+              <div class="qr-scanner-line"></div>
+            </div>
+            <div class="payment-details">
+              <div class="fee-display" id="payment-fee-text">
+                <span class="fee-amount">₹2000</span> <span class="fee-note">court fee</span>
+              </div>
+              <p class="payment-instructions">
+                Scan the QR code with any UPI app (PhonePe, GPay, Paytm) and pay <span class="highlight-text" id="payment-instruction-amount">₹2000</span> to complete your court registration.
+              </p>
+              
+              <div class="upi-box">
+                <span class="upi-label">UPI ID:</span>
+                <span class="upi-id" id="upi-id-text">drostevents@ibl</span>
+                <button type="button" class="btn-copy" id="copy-upi-btn" title="Copy UPI ID">
+                  <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" width="20" fill="currentColor"><path d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"/></svg>
+                </button>
+                <span class="copy-tooltip" id="copy-tooltip">Copied!</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right side: Screenshot Upload + UTR input -->
+          <div class="payment-upload-wrapper">
+            <label class="field-label">UPLOAD PAYMENT SCREENSHOT *</label>
+            <div class="dropzone-area" id="dropzone">
+              <input type="file" id="screenshot-input" name="screenshot" accept="image/png, image/jpeg, image/jpg" style="display: none;">
+              
+              <div class="dropzone-prompt" id="dropzone-prompt">
+                <div class="upload-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" height="32" viewBox="0 -960 960 960" width="32" fill="currentColor"><path d="M440-320v-326L336-542l-56-58 200-200 200 200-56 58-104-104v326h-80ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg>
+                </div>
+                <div class="upload-text">Upload payment screenshot</div>
+                <div class="upload-subtext">Tap to browse · JPG, PNG</div>
+              </div>
+
+              <div class="dropzone-preview" id="dropzone-preview" style="display: none;">
+                <img src="" alt="Payment screenshot preview" id="preview-img">
+                <div class="preview-info">
+                  <span class="filename" id="preview-filename">screenshot.png</span>
+                  <button type="button" class="btn-remove-file" id="btn-remove-file" title="Remove image">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" width="20" fill="currentColor"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <span class="error-msg" id="screenshot-error">Please upload your payment screenshot</span>
+
+            <div class="input-group" style="margin-top: 1rem;">
+              <label for="paymentUtr">UPI TRANSACTION UTR CODE * (12 DIGITS)</label>
+              <input type="text" id="paymentUtr" name="paymentUtr" placeholder="Enter 12-digit Ref / UTR number" maxlength="12" required>
+              <span class="error-msg" id="paymentUtr-error">Please enter a valid 12-digit UTR number</span>
+              <span class="helper-text">Find the 12-digit UTR Ref number in the payment receipt screenshot.</span>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Section: Time Slots -->
+      <fieldset class="form-section" id="slots">
+        <legend class="section-title">TIME SLOTS</legend>
+        <div class="section-subtitle">
+          <span class="capacity-desc">3 courts available per slot • First come first served</span>
+          <span class="live-indicator"><span class="pulse-dot"></span> Slots update live</span>
+        </div>
+
+        <div class="slots-grid" id="slots-grid">
+          <!-- Time slots will be dynamically generated by JS for optimal interactive logic,
+               but we provide templates in HTML for semantic markup if JS is slow or templates are preferred.
+               We'll generate the grid elements dynamically in app.js. -->
+        </div>
+        <input type="hidden" name="selectedSlot" id="selectedSlot" value="">
+        <span class="error-msg text-center" id="slot-error">Please select a time slot</span>
+      </fieldset>
+
+      <!-- Submit Registration -->
+      <div class="submit-container">
+        <button type="submit" class="btn-submit" id="btn-submit">
+          <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M240-80q-33 0-56.5-23.5T160-160v-40q0-33 23.5-56.5T240-280h480q33 0 56.5 23.5T800-200v40q0 33-23.5 56.5T720-80H240Zm0-280q-83 0-141.5-58.5T40-560q0-83 58.5-141.5T240-760h40v-80h80v80h240v-80h80v80h40q83 0 141.5 58.5T800-560q0 83-58.5 141.5T600-360H240Zm0-80h360q50 0 85-35t35-85q0-50-35-85t-85-35h-40v120h-80v-120H360v120h-80v-120h-40q-50 0-85 35t-35 85q0 50 35 85t85 35Zm240-120Z"/></svg>
+          <span>REGISTER NOW</span>
+        </button>
+        <p class="agreement-text">
+          By registering, you agree to the tournament rules and code of conduct.
+        </p>
+      </div>
+
+    </form>
+
+    <!-- Section: Rules & FAQ -->
+    <section class="rules-section" id="rules">
+      <h2 class="section-title">FAQ</h2>
+      
+      <div class="faq-accordion">
+        <div class="faq-item">
+          <button class="faq-trigger">
+            <span>What is the match format & schedule?</span>
+            <span class="faq-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"/></svg>
+            </span>
+          </button>
+          <div class="faq-content">
+            <p>Matches will be played in a round-robin stage followed by direct knockouts. Individual entries will be randomly partnered or paired based on initial UTR scores. Group entries book the full court and play together. Each booked slot grants exactly 30 minutes of official play-time on the main court.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger">
+            <span>What is the payment UTR code?</span>
+            <span class="faq-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"/></svg>
+            </span>
+          </button>
+          <div class="faq-content">
+            <p>The UTR (Unique Transaction Reference) is a 12-digit number generated on your payment receipt when paying via UPI. We require you to type this code in addition to uploading the screenshot to allow automated payment auditing and secure your slot instantly.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger">
+            <span>Is the entry fee refundable?</span>
+            <span class="faq-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"/></svg>
+            </span>
+          </button>
+          <div class="faq-content">
+            <p>Due to the limited time slots and high demand, registration fees are non-refundable. However, you can transfer your slot to another player/group up to 24 hours before the event starts by contacting our coordination team at <code>support@neonpickleball.com</code>.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger">
+            <span>What equipment is provided?</span>
+            <span class="faq-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"/></svg>
+            </span>
+          </button>
+          <div class="faq-content">
+            <p>We provide professional neon pickleball balls, nets, and hydration bars on court. Players are encouraged to bring their own paddles, though premium paddle rentals are available at the reception desk for ₹100 per session.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-trigger">
+          <span>Can I bring alcohol to the event?</span>
+          <span class="faq-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"/></svg>
+          </span>
+        </button>
+  <div class="faq-content">
+    <p>No. Alcohol is not permitted at the event under any circumstances.</p>
+  </div>
+</div>
+<div class="faq-item">
+  <button class="faq-trigger">
+    <span>Are recreational or illegal drugs allowed?</span>
+    <span class="faq-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"/></svg>
+    </span>
+  </button>
+  <div class="faq-content">
+    <p>No. The use, possession, distribution, or sale of illegal drugs or other intoxicating substances is strictly prohibited.</p>
+  </div>
+</div>
+<div class="faq-item">
+  <button class="faq-trigger">
+    <span>What happens if someone violates the alcohol or substance policy?</span>
+    <span class="faq-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"/></svg>
+    </span>
+  </button>
+  <div class="faq-content">
+    <p>Event organizers reserve the right to remove any individual who violates the policy. Further action may include involvement of venue security or local authorities.</p>
+  </div>
+</div>
+<div class="faq-item">
+  <button class="faq-trigger">
+    <span>Are prescription medications allowed?</span>
+    <span class="faq-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"/></svg>
+    </span>
+  </button>
+  <div class="faq-content">
+    <p>Yes. Prescription medications are permitted when used by the individual for whom they are prescribed and in accordance with medical guidance.</p>
+  </div>
+</div>
+<div class="faq-item">
+  <button class="faq-trigger">
+    <span>What should I do if I see someone violating the rules?</span>
+    <span class="faq-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"/></svg>
+    </span>
+  </button>
+  <div class="faq-content">
+    <p>Please notify an event staff member, volunteer, or security representative immediately.</p>
+  </div>
+</div>
+<div class="faq-item">
+  <button class="faq-trigger">
+    <span>Can I leave and re-enter the event?</span>
+    <span class="faq-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"/></svg>
+    </span>
+  </button>
+  <div class="faq-content">
+    <p>Re‑entry policies vary by event. Please check with event staff or your registration materials for specific details.</p>
+  </div>
+</div>
+<div class="faq-item">
+  <button class="faq-trigger">
+    <span>What if I have special accommodation needs?</span>
+    <span class="faq-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"/></svg>
+    </span>
+  </button>
+  <div class="faq-content">
+    <p>Please contact the event organizers in advance whenever possible so reasonable accommodations can be arranged.</p>
+  </div>
+</div>
+<div class="faq-item">
+  <button class="faq-trigger">
+    <span>Who can I contact with additional questions?</span>
+    <span class="faq-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"/></svg>
+    </span>
+  </button>
+  <div class="faq-content">
+    <p>Please reach out to the event organizers using the contact information provided in your registration confirmation or on the event website.</p>
+  </div>
+</div>
+</div>
+</section>
+
+  </main>
+
+  <!-- Success Pass Ticket Modal -->
+  <div class="modal-overlay" id="success-modal">
+    <div class="ticket-card">
+      <div class="ticket-header">
+        <div class="ticket-logo">NEON <span class="highlight">PICKLEBALL</span></div>
+        <div class="ticket-status-badge">CONFIRMED PASS</div>
+      </div>
+
+      <div class="ticket-body">
+        <div class="ticket-glow-line"></div>
+        <div class="ticket-main-info">
+          <div class="ticket-col">
+            <span class="ticket-label">TOURNAMENT PASS</span>
+            <span class="ticket-val" id="ticket-pass-id">NPB-987254</span>
+          </div>
+          <div class="ticket-col text-right">
+            <span class="ticket-label">LOCATION</span>
+            <span class="ticket-val">BHUBNESWAR-PICKLEPARK</span>
+          </div>
+        </div>
+
+        <div class="ticket-divider">
+          <span class="half-circle left"></span>
+          <span class="dashed-line"></span>
+          <span class="half-circle right"></span>
+        </div>
+
+        <div class="ticket-detail-grid">
+          <div class="ticket-row full-width">
+            <span class="ticket-label">REGISTERED PLAYERS</span>
+            <span class="ticket-val" id="ticket-player-names">SWASTIK</span>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-label">REGISTRATION TYPE</span>
+            <span class="ticket-val" id="ticket-reg-type">COURT BOOKING</span>
+          </div>
+          <div class="ticket-row text-right">
+            <span class="ticket-label">PAYMENT UTR CODE</span>
+            <span class="ticket-val" id="ticket-utr-code">NOT PROVIDED</span>
+          </div>
+          <div class="ticket-row full-width">
+            <span class="ticket-label">RESERVED COURT TIME SLOT</span>
+            <span class="ticket-val highlight" id="ticket-slot-time">08:00 PM - 08:30 PM</span>
+          </div>
+        </div>
+
+        <div class="ticket-footer" style="flex-direction: column; gap: 1.25rem; align-items: center; text-align: center;">
+          <div class="barcode-container">
+            <div class="barcode" id="ticket-barcode"></div>
+            <span class="barcode-num">NPB2026SCAN</span>
+          </div>
+          <div class="ticket-actions-wrapper" data-html2canvas-ignore="true">
+            <button type="button" class="btn-ticket-download" id="btn-download-pass">
+              <svg xmlns="http://www.w3.org/2000/svg" height="18" viewBox="0 -960 960 960" width="18" fill="currentColor"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg>
+              DOWNLOAD PASS
+            </button>
+            <button type="button" class="btn-ticket-close" id="btn-close-modal">DONE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Solo Court Allocation Disclaimer Modal -->
+  <div class="modal-overlay" id="disclaimer-modal">
+    <div class="popup-card">
+      <h3 class="popup-title">🏓 Court Allocation Disclaimer</h3>
+      <div class="popup-content">
+        <p>Please note that even if you have registered as a <strong>Solo, Duo, or Trio</strong>, you will be allotted other players to your court in order to make it a <strong>4-man game</strong>.</p>
+        <p>This policy helps pack the courts efficiently and ensures no courts are left half-filled.</p>
+      </div>
+      <div class="popup-buttons">
+        <button type="button" class="btn-popup-secondary" id="btn-disclaimer-cancel">Cancel</button>
+        <button type="button" class="btn-popup-primary" id="btn-disclaimer-accept">I Accept & Proceed</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Attire & Game Rules Modal -->
+  <div class="modal-overlay" id="attire-rules-modal">
+    <div class="popup-card" style="max-width: 520px;">
+      <h3 class="popup-title">🏓 Game Info & Attire</h3>
+      <div class="popup-content">
+        <h4 style="color: var(--color-neon); margin-bottom: 0.5rem; font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.05em;">🏓 SUGGESTED ATTIRE</h4>
+        <ol style="margin-left: 1.25rem; margin-bottom: 1.5rem; color: var(--text-secondary);">
+          <li>Players are encouraged to wear light-colored or neon clothing.</li>
+        </ol>
+        
+        <h4 style="color: var(--color-neon); margin-bottom: 0.5rem; font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.05em;">🏓 GAME RULES</h4>
+        <ol style="margin-left: 1.25rem; margin-bottom: 1.5rem; color: var(--text-secondary);">
+          <li style="margin-bottom: 0.35rem;">The player with the highest points at the end of the time wins the game.</li>
+          <li style="margin-bottom: 0.35rem;">Pickleball challenges must be played according to the instructions on the cards.</li>
+          <li style="margin-bottom: 0.35rem;">The server must pick a card before starting the game.</li>
+        </ol>
+
+        <h4 style="color: var(--color-neon); margin-bottom: 0.5rem; font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.05em;">🏓 TIMING DISCLAIMER</h4>
+        <ol style="margin-left: 1.25rem; color: var(--text-secondary);">
+          <li>Participants must arrive 15 minutes prior to their scheduled slot booking.</li>
+        </ol>
+      </div>
+      <div class="popup-buttons">
+        <button type="button" class="btn-popup-primary" id="btn-close-attire-rules" style="width: 100%; text-align: center;">GOT IT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDKs Compatibility Version -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  
+  <!-- Config credentials -->
+  <script src="config.js"></script>
+
+  <!-- html2canvas library for downloading pass -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <!-- Main JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>

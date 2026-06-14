@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Pickleball Admin Portal</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Admin specific layout adjustments */
+    .admin-login-wrapper {
+      min-height: calc(100vh - 100px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .admin-login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: var(--glass-blur);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      position: relative;
+    }
+    .admin-login-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--color-neon), transparent);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+    .admin-login-title {
+      font-size: 1.75rem;
+      text-align: center;
+      margin-bottom: 0.25rem;
+    }
+    .admin-login-subtitle {
+      font-size: 0.813rem;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .btn-login-submit {
+      width: 100%;
+      background: var(--color-neon);
+      border: none;
+      border-radius: var(--radius-sm);
+      color: var(--bg-primary);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 1rem;
+      cursor: pointer;
+      margin-top: 1.5rem;
+      letter-spacing: 0.05em;
+      transition: all var(--transition-fast);
+    }
+    .btn-login-submit:hover {
+      box-shadow: var(--shadow-neon);
+      transform: translateY(-1px);
+    }
+
+    /* Admin Dashboard Panel */
+    .admin-dashboard-container {
+      display: none; /* JS toggles display */
+    }
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--glass-border);
+      padding-bottom: 1.5rem;
+    }
+    .btn-logout {
+      background: transparent;
+      border: 1px solid var(--color-error);
+      color: var(--color-error);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.813rem;
+      padding: 0.5rem 1.25rem;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .btn-logout:hover {
+      background: var(--color-error);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-error);
+    }
+
+    /* Stats Grid */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    .stat-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .stat-label {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--color-neon);
+      text-shadow: 0 0 10px rgba(204, 255, 0, 0.2);
+      line-height: 1.1;
+    }
+    .stat-value.danger {
+      color: var(--color-error);
+      text-shadow: 0 0 10px rgba(255, 51, 102, 0.2);
+    }
+
+    /* Mini slots summary list in admin */
+    .admin-slots-summary {
+      margin-bottom: 3.5rem;
+    }
+    .admin-slots-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .admin-slot-pill {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.688rem;
+    }
+    .admin-slot-pill.full {
+      border-color: var(--color-error);
+      background: rgba(255, 51, 102, 0.03);
+    }
+    .admin-slot-pill.open {
+      border-color: var(--color-neon);
+      background: rgba(204, 255, 0, 0.02);
+    }
+    .admin-slot-time {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .admin-slot-val {
+      font-weight: 800;
+      color: var(--color-neon);
+    }
+    .admin-slot-pill.full .admin-slot-val {
+      color: var(--color-error);
+    }
+
+    /* Filters Row */
+    .filters-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .filter-title {
+      font-family: var(--font-display);
+      font-size: 0.813rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .filter-pills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      border-radius: var(--radius-full);
+      padding: 0.35rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .filter-pill:hover {
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .filter-pill.active {
+      background: var(--color-neon);
+      color: var(--bg-primary);
+      border-color: var(--color-neon);
+      box-shadow: var(--shadow-neon);
+    }
+
+    /* Bookings Table */
+    .table-container {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      margin-bottom: 2rem;
+    }
+    .bookings-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.813rem;
+    }
+    .bookings-table th {
+      background: rgba(0, 0, 0, 0.4);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 1.25rem 1.5rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.75rem;
+    }
+    .bookings-table td {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      vertical-align: middle;
+      color: var(--text-primary);
+    }
+    .bookings-table tr:hover td {
+      background: rgba(255, 255, 255, 0.01);
+    }
+    .bookings-table .players-list {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+    .bookings-table .slot-cell {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--color-neon);
+    }
+    .bookings-table .utr-cell {
+      font-family: monospace;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    
+    /* Table Thumbnail Preview */
+    .payment-thumbnail {
+      width: 50px;
+      height: 35px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--glass-border);
+      cursor: zoom-in;
+      transition: transform var(--transition-fast);
+    }
+    .payment-thumbnail:hover {
+      transform: scale(1.1);
+      border-color: var(--color-neon);
+    }
+
+    /* Actions */
+    .action-badge {
+      font-size: 0.688rem;
+      font-weight: 800;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+    }
+    .action-badge.pending {
+      background: rgba(255, 165, 2, 0.1);
+      color: var(--color-warning);
+      border: 1px solid rgba(255, 165, 2, 0.2);
+    }
+    .action-badge.approved {
+      background: rgba(204, 255, 0, 0.1);
+      color: var(--color-neon);
+      border: 1px solid rgba(204, 255, 0, 0.2);
+    }
+    .action-badge.rejected {
+      background: rgba(255, 51, 102, 0.1);
+      color: var(--color-error);
+      border: 1px solid rgba(255, 51, 102, 0.2);
+    }
+
+    .btn-action-group {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .btn-table-action {
+      padding: 0.35rem 0.75rem;
+      font-size: 0.688rem;
+      font-weight: 800;
+      font-family: var(--font-display);
+      border-radius: 4px;
+      cursor: pointer;
+      border: none;
+      transition: all var(--transition-fast);
+    }
+    .btn-approve {
+      background: var(--color-neon);
+      color: var(--bg-primary);
+    }
+    .btn-approve:hover {
+      box-shadow: var(--shadow-neon);
+    }
+    .btn-reject {
+      background: rgba(255, 51, 102, 0.1);
+      border: 1px solid rgba(255, 51, 102, 0.3);
+      color: var(--color-error);
+    }
+    .btn-reject:hover {
+      background: var(--color-error);
+      color: var(--text-primary);
+    }
+
+    .underpaid-warning {
+      background: rgba(255, 51, 102, 0.08) !important;
+      border-left: 2px solid var(--color-error);
+    }
+
+    /* Booking Empty Banner */
+    .empty-table-placeholder {
+      padding: 4rem 2rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    .empty-placeholder-icon {
+      color: var(--text-muted);
+      opacity: 0.5;
+    }
+
+    /* Screenshot Overlay Viewer Modal */
+    .ss-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(4, 5, 8, 0.95);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transition-normal), visibility var(--transition-normal);
+      cursor: zoom-out;
+    }
+    .ss-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .ss-image-container {
+      max-width: 600px;
+      max-height: 85vh;
+      border: 2px solid var(--color-neon);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-neon-strong);
+    }
+    .ss-image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    @media (max-width: 992px) {
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+      .admin-slots-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+    @media (max-width: 768px) {
+      .stats-row {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+      .admin-slots-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      .btn-logout {
+        align-self: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative background effects -->
+  <div class="bg-glow bg-glow-left"></div>
+  <div class="bg-glow bg-glow-right"></div>
+  <div class="grid-overlay"></div>
+
+  <!-- Navigation Header (Admin version) -->
+  <header class="main-header">
+    <div class="header-container">
+      <div class="logo">
+        <span class="logo-dot"></span>
+        <span class="logo-text">NEON <span class="highlight">PICKLEBALL</span></span>
+      </div>
+      <div class="header-badge" style="font-family: var(--font-display); font-size: 0.75rem; border: 1px solid var(--color-neon); color: var(--color-neon); font-weight: 800; padding: 0.25rem 0.75rem; border-radius: var(--radius-full); letter-spacing: 0.05em; text-transform: uppercase; box-shadow: var(--shadow-neon);">
+        Admin Portal
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Portal Section -->
+  <main class="content-container">
+
+    <!-- 1. SIGN IN SCREEN -->
+    <section class="admin-login-wrapper" id="login-section">
+      <div class="admin-login-card">
+        <h1 class="admin-login-title font-display">ADMIN PANEL</h1>
+        <p class="admin-login-subtitle">Neon Pickleball Tournament - BHUBNESWAR-PICKLEPARK</p>
+        
+        <form id="admin-login-form" novalidate>
+          <div class="input-group" style="margin-bottom: 1.25rem;">
+            <label for="username">USERNAME</label>
+            <input type="text" id="username" placeholder="Enter admin username" required>
+            <span class="error-msg" id="username-error">Please enter username</span>
+          </div>
+
+          <div class="input-group">
+            <label for="password">PASSWORD</label>
+            <input type="password" id="password" placeholder="••••••••" required>
+            <span class="error-msg" id="password-error">Please enter password</span>
+          </div>
+
+          <button type="submit" class="btn-login-submit">SIGN IN</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. ADMIN DASHBOARD SCREEN -->
+    <section class="admin-dashboard-container" id="dashboard-section">
+      
+      <!-- Dashboard Header -->
+      <div class="dashboard-header">
+        <div>
+          <h2 class="font-display" style="font-size: 2rem;">REGISTRATIONS OVERVIEW</h2>
+          <p class="realtime-notice" style="justify-content: flex-start;">
+            <span class="pulse-dot"></span> भुवनेश्वर • Bhubaneswar Tournament Coordinator Console
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.75rem;">
+          <button type="button" class="btn-logout" style="border-color: var(--color-warning); color: var(--color-warning); transition: all var(--transition-fast);" id="btn-clear-bookings" onmouseover="this.style.background='var(--color-warning)'; this.style.color='var(--bg-primary)';" onmouseout="this.style.background='transparent'; this.style.color='var(--color-warning)';">CLEAR ALL BOOKINGS</button>
+          <button type="button" class="btn-logout" id="btn-logout-action">LOGOUT</button>
+        </div>
+      </div>
+
+      <!-- Stats Metrics Cards -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-label">REVENUE COLLECTED</span>
+          <span class="stat-value" id="stat-revenue">₹0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">TOTAL SPOTS BOOKED</span>
+          <span class="stat-value" id="stat-spots-booked">0/27</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">SPOTS REMAINING</span>
+          <span class="stat-value" id="stat-spots-remaining">27</span>
+        </div>
+      </div>
+
+      <!-- Compact Time Slots Overview Summary -->
+      <div class="admin-slots-summary">
+        <h3 class="font-display" style="font-size: 1.125rem; letter-spacing: 0.05em; color: var(--text-secondary); text-transform: uppercase;">
+          COURTS STATUS PER TIME SLOT (9 SLOTS GRID)
+        </h3>
+        <div class="admin-slots-grid" id="admin-slots-status-grid">
+          <!-- Filled dynamically by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Bookings Data Table & Filtering -->
+      <div class="bookings-list-section">
+        <div class="filters-row" style="display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+            <span class="filter-title">Filter by Time Slot:</span>
+            <div class="filter-pills" id="filter-pills-container">
+              <button class="filter-pill active" data-slot="all">All Slots</button>
+              <!-- Slot filter buttons generated dynamically -->
+            </div>
+          </div>
+          <div class="search-box-wrapper" style="display: flex; align-items: center; gap: 0.5rem; width: 100%; max-width: 300px; position: relative;">
+            <input type="text" id="admin-search-input" placeholder="Search ID, Name, Phone, UTR..." style="background: rgba(0, 0, 0, 0.3); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); color: var(--text-primary); font-family: var(--font-body); font-size: 0.813rem; padding: 0.5rem 1rem 0.5rem 2.2rem; width: 100%; outline: none; transition: border-color var(--transition-fast);">
+            <svg xmlns="http://www.w3.org/2000/svg" height="18" viewBox="0 -960 960 960" width="18" fill="currentColor" style="position: absolute; left: 0.75rem; color: var(--text-muted); pointer-events: none;"><path d="M784-120 533-371q-30 24-74 37.5T370-320q-104 0-177-73t-73-177q0-104 73-177t177-73q104 0 177 73t73 177q0 45-13.5 89T611-430l252 251-79 79ZM370-400q71 0 120.5-49.5T540-570q0-71-49.5-120.5T370-740q-71 0-120.5 49.5T200-570q0 71 49.5 120.5T370-400Z"/></svg>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="bookings-table" id="bookings-table-el">
+            <thead>
+              <tr>
+                <th>Pass ID</th>
+                <th>Captain Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Type</th>
+                <th>Players List</th>
+                <th>Reserved Slot</th>
+                <th>Fee Paid</th>
+                <th>UTR Code</th>
+                <th>Receipt SS</th>
+                <th>Verify Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-table-body">
+              <!-- Dynamically populated rows or placeholder -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Large Screenshot Preview Modal overlay -->
+  <div class="ss-overlay" id="ss-overlay-modal">
+    <div class="ss-image-container">
+      <img src="" alt="Full size transaction screenshot" id="ss-overlay-img">
+    </div>
+  </div>
+
+  <!-- Ticket Preview Modal (Coordinators) -->
+  <div class="modal-overlay" id="admin-ticket-modal">
+    <div class="ticket-card" style="width: 100%; max-width: 380px;">
+      <div class="ticket-header">
+        <div class="ticket-logo">NEON <span class="highlight">PICKLEBALL</span></div>
+        <div class="ticket-status-badge" id="admin-ticket-status-badge">PENDING</div>
+      </div>
+
+      <div class="ticket-body">
+        <div class="ticket-glow-line"></div>
+        <div class="ticket-main-info">
+          <div class="ticket-col">
+            <span class="ticket-label">TOURNAMENT PASS</span>
+            <span class="ticket-val" id="admin-ticket-pass-id">NPB-XXXXXX</span>
+          </div>
+          <div class="ticket-col text-right">
+            <span class="ticket-label">LOCATION</span>
+            <span class="ticket-val">BHUBNESWAR-PICKLEPARK</span>
+          </div>
+        </div>
+
+        <div class="ticket-divider">
+          <span class="half-circle left"></span>
+          <span class="dashed-line"></span>
+          <span class="half-circle right"></span>
+        </div>
+
+        <div class="ticket-detail-grid">
+          <div class="ticket-row full-width">
+            <span class="ticket-label">REGISTERED PLAYERS</span>
+            <span class="ticket-val" id="admin-ticket-player-names">-</span>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-label">REGISTRATION TYPE</span>
+            <span class="ticket-val" id="admin-ticket-reg-type">-</span>
+          </div>
+          <div class="ticket-row text-right">
+            <span class="ticket-label">PAYMENT UTR CODE</span>
+            <span class="ticket-val" id="admin-ticket-utr-code">-</span>
+          </div>
+          <div class="ticket-row full-width">
+            <span class="ticket-label">RESERVED COURT TIME SLOT</span>
+            <span class="ticket-val highlight" id="admin-ticket-slot-time">-</span>
+          </div>
+        </div>
+
+        <div class="ticket-footer" style="flex-direction: column; gap: 1rem; align-items: center; text-align: center;">
+          <div class="barcode-container">
+            <div class="barcode"></div>
+            <span class="barcode-num">NPB2026SCAN</span>
+          </div>
+          <div class="ticket-actions-wrapper" data-html2canvas-ignore="true" style="width: 100%;">
+            <button type="button" class="btn-ticket-download" id="admin-btn-download-ticket">
+              <svg xmlns="http://www.w3.org/2000/svg" height="18" viewBox="0 -960 960 960" width="18" fill="currentColor"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg>
+              DOWNLOAD
+            </button>
+            <button type="button" class="btn-ticket-close" id="admin-btn-close-ticket">CLOSE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDKs Compatibility Version -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  
+  <!-- Config credentials -->
+  <script src="config.js"></script>
+
+  <!-- EmailJS SDK library for automated email sending -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <!-- html2canvas library for downloading pass -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <!-- JavaScript logic -->
+  <script src="admin.js"></script>
+</body>
+</html>
